@@ -1,12 +1,12 @@
 The following steps require [sbt](https://github.com/harrah/xsbt/wiki/) 0.11.3 or higher.
 
-## Building from sources
+## Building from sources <a name="wiki-building-from-sources"/>
 
 Until the library can be downloaded from a Maven repository, it must be build from its sources by cloning the project with `git clone git://github.com/eligosource/eventsourced.git` and running `sbt publish-local` from the created `eventsourced` directory. This will publish the library to the local Ivy cache.
 
 ## Usage in sbt projects
 
-After having [built](#building-from-sources) the library, add the following dependency to your sbt build definition file.
+After having [built](#wiki-building-from-sources) the library, add the following dependency to your sbt build definition file.
 
     "org.eligosource" %% "eventsourced" % "0.4-SNAPSHOT" % "compile"
 
