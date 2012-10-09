@@ -12,7 +12,7 @@ After having [built](#wiki-building-from-sources) the library, add the following
 
 ## Running native code
 
-This section is only relevant if you want to use the [LeveldbJournal](https://github.com/eligosource/eventsourced/blob/master/src/main/scala/org/eligosource/eventsourced/journal/LeveldbJournal.scala) in your sbt project. Running the native [LevelDB](http://code.google.com/p/leveldb/) library from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
+This section is only relevant if you want to use the [LeveldbJournal](https://github.com/eligosource/eventsourced/blob/master/src/main/scala/org/eligosource/eventsourced/journal/LeveldbJournal.scala) in your sbt project. Running native libraries (such as [LevelDB](http://code.google.com/p/leveldb/)) from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
 
 To get it running in your sbt project, a few additional steps are required. The following example adds two new custom tasks, `run-nobootcp` and `test:run-nobootcp` to your project's Build.scala file. They are equivalent to sbt's default `run-main` and `test:run-main` tasks but do not add the Scala library to the boot classpath. 
 
