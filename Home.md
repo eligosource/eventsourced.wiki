@@ -1,1 +1,2 @@
-Welcome to the eventsourced wiki!
+- [User guide](https://github.com/eligosource/eventsourced/blob/master/README.md)
+- [Installation](Installation)
