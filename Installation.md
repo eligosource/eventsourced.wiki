@@ -1,18 +1,18 @@
-The following steps require [sbt](https://github.com/harrah/xsbt/wiki/) 0.11.3 or higher.
-
-## Building from sources <a name="wiki-building-from-sources"/>
-
-Until the library can be downloaded from a Maven repository, it must be build from its sources by cloning the project with `git clone git://github.com/eligosource/eventsourced.git` and running `sbt publish-local` from the created `eventsourced` directory. This will publish the library to the local Ivy cache.
+The following steps require [sbt](http://www.scala-sbt.org/) 0.11.3 or higher.
 
 ## Usage in sbt projects
 
-After having [built](#wiki-building-from-sources) the library, add the following dependency to your sbt build definition file.
+    scalaVersion := "2.9.2"
 
-    "org.eligosource" %% "eventsourced" % "0.4-SNAPSHOT" % "compile"
+    resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
+
+    resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
+
+    libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4-SNAPSHOT"
 
 ## Running native code
 
-This section is only relevant if you want to use the [LeveldbJournal](https://github.com/eligosource/eventsourced/blob/master/src/main/scala/org/eligosource/eventsourced/journal/LeveldbJournal.scala) in your sbt project. Running native libraries (such as [LevelDB](http://code.google.com/p/leveldb/)) from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
+This section is only relevant if you want to use the [LeveldbJournal](http://eligosource.github.com/eventsourced/#org.eligosource.eventsourced.journal.LeveldbJournal$) in your sbt project. Running native libraries (such as [LevelDB](http://code.google.com/p/leveldb/)) from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
 
 To get it running in your sbt project, a few additional steps are required. The following example adds two new custom tasks, `run-nobootcp` and `test:run-nobootcp` to your project's Build.scala file. They are equivalent to sbt's default `run-main` and `test:run-main` tasks but do not add the Scala library to the boot classpath. 
 
