@@ -1,2 +1,2 @@
 - [User guide](https://github.com/eligosource/eventsourced/blob/master/README.md)
-- [Installation](Installation)
+- [Installation](wiki/Installation)
