@@ -1,18 +1,20 @@
-The following steps require [sbt](http://www.scala-sbt.org/) 0.11.3 or higher.
+The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 
 ## Usage in sbt projects
 
-The library is built against Scala 2.9.2
+The lastest released version is 0.4.0 (based on Akka 2.0.3 and Scala 2.9.2)
 
     scalaVersion := "2.9.2"
-
-The lastest released version is 0.4.0
 
     resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.0"
 
-The lastest development version is 0.5-SNAPSHOT
+The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1 and Scala 2.10)
+
+    scalaVersion := "2.10.0-RC2"
+
+    resolvers += "Akka Snapshots" at "http://repo.akka.io/snapshots/"
 
     resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
 
