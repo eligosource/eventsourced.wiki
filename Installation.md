@@ -2,7 +2,7 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 
 ## Usage in sbt projects
 
-The lastest released version is 0.4.0 (based on Akka 2.0.3 and Scala 2.9.2)
+<a name="release"/>The lastest released version is 0.4.0 (based on Akka 2.0.3 and Scala 2.9.2)
 
     scalaVersion := "2.9.2"
 
@@ -12,7 +12,7 @@ The lastest released version is 0.4.0 (based on Akka 2.0.3 and Scala 2.9.2)
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.0"
 
-The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1.0-RC2 and Scala 2.10.0-RC2)
+<a name="snapshot"/>The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1.0-RC2 and Scala 2.10.0-RC2)
 
     scalaVersion := "2.10.0-RC2"
 
@@ -22,6 +22,7 @@ The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1.0-RC2 and Sca
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.5-SNAPSHOT"
 
+<a name="native"/>
 ## Running native code
 
 This section is only relevant if you want to use the [`LeveldbJournal`](http://eligosource.github.com/eventsourced/#org.eligosource.eventsourced.journal.LeveldbJournal$) in your sbt project. Running native libraries (such as [LevelDB](http://code.google.com/p/leveldb/)) from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
