@@ -2,7 +2,8 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 
 ## Usage in sbt projects
 
-<a name="release"/>The lastest released version is 0.4.0 (based on Akka 2.0.3 and Scala 2.9.2)
+<a name="release"/>
+The lastest released version is 0.4.0 (based on Akka 2.0.3 and Scala 2.9.2)
 
     scalaVersion := "2.9.2"
 
@@ -12,7 +13,8 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.0"
 
-<a name="snapshot"/>The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1.0-RC2 and Scala 2.10.0-RC2)
+<a name="snapshot"/>
+The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1.0-RC2 and Scala 2.10.0-RC2)
 
     scalaVersion := "2.10.0-RC2"
 
