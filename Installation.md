@@ -6,6 +6,8 @@ The lastest released version is 0.4.0 (based on Akka 2.0.3 and Scala 2.9.2)
 
     scalaVersion := "2.9.2"
 
+    resolvers += "Akka Releases" at "http://repo.akka.io/releases/"
+
     resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.0"
