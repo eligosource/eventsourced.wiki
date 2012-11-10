@@ -16,7 +16,7 @@ The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1 and Scala 2.1
 
     scalaVersion := "2.10.0-RC2"
 
-    resolvers += "Akka Snapshots" at "http://repo.akka.io/snapshots/"
+    scalaBinaryVersion <<= scalaVersion.identity
 
     resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
 
