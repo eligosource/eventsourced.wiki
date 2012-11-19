@@ -20,6 +20,8 @@ The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1.0-RC2 and Sca
 
     scalaBinaryVersion <<= scalaVersion.identity
 
+    resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
+
     resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.5-SNAPSHOT"
