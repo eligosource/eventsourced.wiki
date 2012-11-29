@@ -14,9 +14,9 @@ The lastest released version is 0.4.1 (based on Akka 2.0.3 and Scala 2.9.2)
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.1"
 
 <a name="snapshot"/>
-The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1.0-RC2 and Scala 2.10.0-RC2)
+The lastest development version is 0.5-SNAPSHOT (based on Akka 2.1.0-RC3 and Scala 2.10.0-RC3)
 
-    scalaVersion := "2.10.0-RC2"
+    scalaVersion := "2.10.0-RC3"
 
     scalaBinaryVersion <<= scalaVersion.identity
 
