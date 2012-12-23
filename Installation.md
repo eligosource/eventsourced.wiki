@@ -16,23 +16,9 @@ The lastest released version is 0.4.1, based on Akka 2.0.3 and Scala 2.9.2
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.1"
 
 <a name="snapshot"/>
-The lastest development version is 0.5-SNAPSHOT, either based on Akka 2.1.0-RC5 and Scala 2.10.0-RC5
+The lastest development version is 0.5-SNAPSHOT, either based on Akka 2.1.0 and Scala 2.10.0
 
-    scalaVersion := "2.10.0-RC5"
-
-    scalaBinaryVersion <<= scalaVersion.identity
-
-    resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
-
-    resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
-
-    libraryDependencies += "org.eligosource" %% "eventsourced" % "0.5-SNAPSHOT"
-
-or based on Akka 2.0.4 and Scala 2.9.2 (without support for Akka cluster and FSM)
-
-    scalaVersion := "2.9.2"
-
-    resolvers += "Akka Releases" at "http://repo.akka.io/releases/"
+    scalaVersion := "2.10.0"
 
     resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
 
