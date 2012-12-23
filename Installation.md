@@ -29,7 +29,7 @@ The lastest development version is 0.5-SNAPSHOT, either based on Akka 2.1.0 and 
 <a name="native"/>
 ### Running native code
 
-This section is only relevant if you want to use the [`LeveldbJournal`](http://eligosource.github.com/eventsourced/#org.eligosource.eventsourced.journal.LeveldbJournal$) in your sbt project. Running native libraries (such as [LevelDB](http://code.google.com/p/leveldb/)) from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
+This section is only relevant if you want to use the [`LeveldbJournal`](http://eligosource.github.com/eventsourced/#org.eligosource.eventsourced.journal.LeveldbJournalProps) in your sbt project. Running native libraries (such as [LevelDB](http://code.google.com/p/leveldb/)) from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
 
 To get it running in your sbt project, a few additional steps are required. The following example adds two new custom tasks, `run-nobootcp` and `test:run-nobootcp` to your project's Build.scala file. They are equivalent to sbt's default `run-main` and `test:run-main` tasks but do not add the Scala library to the boot classpath. 
 
