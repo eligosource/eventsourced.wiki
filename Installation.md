@@ -2,10 +2,10 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 
 ## Build definition
 
-### Dependencies
-
 <a name="release"/>
-The lastest released version is 0.4.1, based on Akka 2.0.3 and Scala 2.9.2
+### Release versions
+
+Eventsourced 0.4.1, based on Akka 2.0.3 and Scala 2.9.2
 
     scalaVersion := "2.9.2"
 
@@ -15,8 +15,18 @@ The lastest released version is 0.4.1, based on Akka 2.0.3 and Scala 2.9.2
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.1"
 
+Eventsourced 0.5-M1, based on Akka 2.1.0 and Scala 2.10.0
+
+    scalaVersion := "2.10.0"
+
+    resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
+
+    libraryDependencies += "org.eligosource" %% "eventsourced" % "0.5-M1"
+
 <a name="snapshot"/>
-The lastest development version is 0.5-SNAPSHOT, either based on Akka 2.1.0 and Scala 2.10.0
+### Development versions
+
+Eventsourced 0.5-SNAPSHOT, based on Akka 2.1.0 and Scala 2.10.0
 
     scalaVersion := "2.10.0"
 
