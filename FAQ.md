@@ -1,3 +1,4 @@
+<a name="event-sourcing-comparison">
 ### How does Eventsourced persist actor state and how is this related to event sourcing?
 
 [Eventsourced](https://github.com/eligosource/eventsourced) is a library that adds persistence to Akka actors. It appends messages to a journal before they are processed by an actor and recovers actor state by replaying them. Appending messages to a journal, instead of persisting actor state directly, allows for actor state persistence at very high transaction rates. 
