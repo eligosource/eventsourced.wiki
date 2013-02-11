@@ -28,18 +28,32 @@ Eventsourced 0.5-M1 for Akka 2.1.0 and Scala 2.10.0
 
 Eventsourced 0.5-SNAPSHOT for Akka 2.1.0 and Scala 2.10.0
 
+    name := "eventsourced example"
+    
+    version := "1.0"
+    
     scalaVersion := "2.10.0"
-
+    
     resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
-
+    
     resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
-
-    libraryDependencies += "org.eligosource" %% "eventsourced" % "0.5-SNAPSHOT"
+    
+    libraryDependencies += "org.eligosource" %% "eventsourced-core" % "0.5-SNAPSHOT"
+    
+    // journal implementations to chose from:
+    
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5-SNAPSHOT"
+    
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-leveldb" % "0.5-SNAPSHOT"
+    
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-inmem" % "0.5-SNAPSHOT"
+    
+    // ...
 
 <a name="native"/>
 ### Running native code
 
-This section is only relevant if you want to use the [`LeveldbJournal`](http://eligosource.github.com/eventsourced/#org.eligosource.eventsourced.journal.LeveldbJournalProps) in your sbt project. Running native libraries (such as [LevelDB](http://code.google.com/p/leveldb/)) from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
+This section is only relevant if you want to use the [`LeveldbJournal`](http://eligosource.github.com/eventsourced/api/snapshot/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps) in your sbt project. Running native libraries (such as [LevelDB](http://code.google.com/p/leveldb/)) from within an sbt project has some issues as described in [sbt issue #358](https://github.com/harrah/xsbt/issues/358). 
 
 To get it running in your sbt project, a few additional steps are required. The following example adds two new custom tasks, `run-nobootcp` and `test:run-nobootcp` to your project's Build.scala file. They are equivalent to sbt's default `run-main` and `test:run-main` tasks but do not add the Scala library to the boot classpath. 
 
