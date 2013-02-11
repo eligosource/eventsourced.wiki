@@ -40,7 +40,7 @@ Eventsourced 0.5-SNAPSHOT for Akka 2.1.0 and Scala 2.10.0
     
     libraryDependencies += "org.eligosource" %% "eventsourced-core" % "0.5-SNAPSHOT"
     
-    // journal implementations to chose from:
+    // journal implementations to choose from:
     
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5-SNAPSHOT"
     
