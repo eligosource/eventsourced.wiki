@@ -26,7 +26,7 @@ Eventsourced 0.5-M1 for Akka 2.1.0 and Scala 2.10.0
 <a name="snapshot"/>
 ### Development versions
 
-Eventsourced 0.5-SNAPSHOT for Akka 2.1.1 and Scala 2.10.0
+Eventsourced 0.5-SNAPSHOT for Akka 2.1.2 and Scala 2.10.1
 
     name := "eventsourced example"
     
@@ -40,6 +40,8 @@ Eventsourced 0.5-SNAPSHOT for Akka 2.1.1 and Scala 2.10.0
     
     // journal implementations to choose from:
     
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-hbase" % "0.5-SNAPSHOT"
+
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5-SNAPSHOT"
     
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-leveldb" % "0.5-SNAPSHOT"
