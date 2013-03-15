@@ -32,7 +32,7 @@ Eventsourced 0.5-SNAPSHOT for Akka 2.1.2 and Scala 2.10.1
     
     version := "1.0"
     
-    scalaVersion := "2.10.0"
+    scalaVersion := "2.10.1"
     
     resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
     
