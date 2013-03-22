@@ -1,3 +1,4 @@
 - [User guide](https://github.com/eligosource/eventsourced/blob/master/README.md)
 - [Installation](wiki/Installation)
 - [FAQ](wiki/FAQ)
+- [Developer guidelines](wiki/Developer-guidelines)
