@@ -36,11 +36,32 @@ Since version [0.5-M1](Release-Notes-0.5-M1).
 
 ### Channels
 
-- New [reliable request-reply channel](https://github.com/eligosource/eventsourced/tree/master#reliable-request-reply-channel) and [usage example](http://krasserm.blogspot.com/2013/01/event-sourcing-and-external-service.html)
-- [Reliable channel](https://github.com/eligosource/eventsourced/tree/master#reliablechannel) enhancements
+- New [reliable request-reply channel](https://github.com/eligosource/eventsourced/tree/0.5-M2#reliable-request-reply-channel) and [usage example](http://krasserm.blogspot.com/2013/01/event-sourcing-and-external-service.html)
+- [Reliable channel](https://github.com/eligosource/eventsourced/tree/0.5-M2#reliablechannel) enhancements
   - Sender references are now persisted ([#50](https://github.com/eligosource/eventsourced/issues/50))
   - Redelivery policy enhancements ([#39](https://github.com/eligosource/eventsourced/issues/39))
-- [Reliable channel](https://github.com/eligosource/eventsourced/tree/master#reliablechannel) bug fixes
+- [Reliable channel](https://github.com/eligosource/eventsourced/tree/0.5-M2#reliablechannel) bug fixes
   - Redelivery counter of reliable channel not reset on confirmation ([#45](https://github.com/eligosource/eventsourced/issues/45))
   - Restart counter of reliable channel not reset on successful delivery ([#51](https://github.com/eligosource/eventsourced/issues/51))
 
+### Message
+
+- `timestamp` field added and set by journal for input messages ([#54](https://github.com/eligosource/eventsourced/issues/54))
+
+### Project
+
+- Eventsourced is now a multi-module project ([#29](https://github.com/eligosource/eventsourced/issues/29))
+- Target JVM version set to 1.6 ([#38](https://github.com/eligosource/eventsourced/issues/38))
+- Upgrades
+  - Scala 2.10.1
+  - Akka 2.1.2
+  - Journal.IO 1.3
+  - leveldbjni 1.6
+
+### Contributors
+
+- Duncan DeVore
+- Scott Clasen
+- ...
+
+Many thanks to all contributors!
