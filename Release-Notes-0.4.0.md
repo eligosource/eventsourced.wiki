@@ -1,0 +1,1 @@
+Details [here](https://groups.google.com/d/msg/eventsourced/XruwMIHcBOs/yPl8LyDMZI4J).
