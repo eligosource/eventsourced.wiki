@@ -3,7 +3,7 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 ## Build definition
 
 <a name="release"/>
-### Release versions
+### Released versions
 
 [Eventsourced 0.4.1](Release-Notes-0.4.1) for Akka 2.0.3 and Scala 2.9.2
 
