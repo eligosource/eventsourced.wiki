@@ -5,11 +5,11 @@ Eventsourced is a library that adds scalable actor state persistence and at-leas
 ## Documentation
 
 - [Installation](Installation)
-- User guide
-  - Contents
-  - Overview
-  - First steps
-  - Examples
+- [User guide](https://github.com/eligosource/eventsourced/tree/0.5-M2#readme)
+  - [Contents](https://github.com/eligosource/eventsourced/tree/0.5-M2#contents)
+  - [Overview](https://github.com/eligosource/eventsourced/tree/0.5-M2#overview)
+  - [First steps](https://github.com/eligosource/eventsourced/tree/0.5-M2#first-steps)
+  - [Examples](https://github.com/eligosource/eventsourced/tree/0.5-M2#further-examples)
 - [API docs](http://eligosource.github.com/eventsourced/api/0.5-M2/#org.eligosource.eventsourced.core.package)
 - [Reference application](https://github.com/eligosource/eventsourced-example)
 
