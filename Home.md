@@ -9,7 +9,7 @@
 
 ### Stable Releases
 
-- [Release Notes 0.4.0](https://github.com/eligosource/eventsourced/wiki/Release-Notes-0.4.0)
+- [Release Notes 0.4.1](https://github.com/eligosource/eventsourced/wiki/Release-Notes-0.4.1)
 
 ### Milestone Releases
 
