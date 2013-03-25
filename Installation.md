@@ -5,7 +5,7 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 <a name="release"/>
 ### Release versions
 
-Eventsourced 0.4.1 for Akka 2.0.3 and Scala 2.9.2
+[Eventsourced 0.4.1](Release-Notes-0.4.1) for Akka 2.0.3 and Scala 2.9.2
 
     scalaVersion := "2.9.2"
 
@@ -15,7 +15,7 @@ Eventsourced 0.4.1 for Akka 2.0.3 and Scala 2.9.2
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.1"
 
-Eventsourced 0.5-M1 for Akka 2.1.0 and Scala 2.10.0
+[Eventsourced 0.5-M1](Release-Notes-0.5-M1) for Akka 2.1.0 and Scala 2.10.0
 
     scalaVersion := "2.10.0"
 
