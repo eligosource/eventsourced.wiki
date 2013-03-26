@@ -5,7 +5,7 @@
 - [Installation](wiki/Installation)
 - [FAQ](wiki/FAQ)
 
-## Release Notes
+## Releases
 
 ### Stable Releases
 
