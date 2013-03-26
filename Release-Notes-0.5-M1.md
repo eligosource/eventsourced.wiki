@@ -24,7 +24,7 @@ since version [0.4.1](Release-Notes-0.4.1).
   - [JournalioJournalProps](http://eligosource.github.com/eventsourced/api/0.5/index.html#org.eligosource.eventsourced.journal.JournalioJournalProps)
 - Journal [provider API](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.core.Journal)
 - [Throttled replay](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.LeveldbJournalProps) (LeveldbJournal only)
-- LeveldbJournal now [running on Windows](https://github.com/eligosource/eventsourced/issues/23) (in addition to Mac and Linux)
+- LeveldbJournal now running on Windows too ([#23](https://github.com/eligosource/eventsourced/issues/23))
 
 ### Processors and channels
 
