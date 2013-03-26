@@ -1,4 +1,4 @@
-[Eventsourced](https://github.com/eligosource/eventsourced/tree/0.5-M2) is a library that adds scalable actor state persistence and at-least-once message delivery guarantees to [Akka](http://akka.io). Its relation to event sourcing is described [here](FAQ#wiki-event-sourcing-comparison).
+[Eventsourced](https://github.com/eligosource/eventsourced/tree/0.5-M2) is a library that adds scalable actor state persistence and at-least-once message delivery guarantees to [Akka](http://akka.io). Its relation to [event-sourcing](http://martinfowler.com/eaaDev/EventSourcing.html) is described [here](FAQ#wiki-event-sourcing-comparison).
 
 ## Documentation
 
