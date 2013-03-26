@@ -5,6 +5,32 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 <a name="release"/>
 ### Released versions
 
+[Eventsourced 0.5-M2](Release-Notes-0.5-M2) for Akka 2.1.2 and Scala 2.10.1
+
+    scalaVersion := "2.10.1"
+
+    resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
+
+    libraryDependencies += "org.eligosource" %% "eventsourced-core" % "0.5-M2"
+    
+    // distributed journal implementations to choose from:
+    
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-dynamodb" % "0.5-M2"
+
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-hbase" % "0.5-M2"
+
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-casbah" % "0.5-M2"
+
+    // local journal implementations to choose from:
+    
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5-M2"
+    
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-leveldb" % "0.5-M2"
+    
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-inmem" % "0.5-M2"
+    
+    // ...
+
 [Eventsourced 0.4.1](Release-Notes-0.4.1) for Akka 2.0.3 and Scala 2.9.2
 
     scalaVersion := "2.9.2"
@@ -15,23 +41,11 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 
     libraryDependencies += "org.eligosource" %% "eventsourced" % "0.4.1"
 
-[Eventsourced 0.5-M1](Release-Notes-0.5-M1) for Akka 2.1.0 and Scala 2.10.0
-
-    scalaVersion := "2.10.0"
-
-    resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
-
-    libraryDependencies += "org.eligosource" %% "eventsourced" % "0.5-M1"
-
 <a name="snapshot"/>
 ### Development versions
 
 Eventsourced 0.5-SNAPSHOT for Akka 2.1.2 and Scala 2.10.1
 
-    name := "eventsourced example"
-    
-    version := "1.0"
-    
     scalaVersion := "2.10.1"
     
     resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
