@@ -1,4 +1,6 @@
-[Eventsourced](https://github.com/eligosource/eventsourced/tree/0.4.0) is a library that adds [event-sourcing](http://martinfowler.com/eaaDev/EventSourcing.html) to [Akka](http://akka.io) actors via stackable traits. Learn more about the library in the [user guide](https://github.com/eligosource/eventsourced/tree/0.4.0#readme). Original post [here](https://groups.google.com/d/msg/eventsourced/XruwMIHcBOs/yPl8LyDMZI4J).
+(originally posted [here](https://groups.google.com/d/msg/eventsourced/XruwMIHcBOs/yPl8LyDMZI4J))
+
+[Eventsourced](https://github.com/eligosource/eventsourced/tree/0.4.0) is a library that adds [event-sourcing](http://martinfowler.com/eaaDev/EventSourcing.html) to [Akka](http://akka.io) actors via stackable traits. Learn more about the library in the [user guide](https://github.com/eligosource/eventsourced/tree/0.4.0#readme). 
 
 ## Documentation
 
