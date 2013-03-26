@@ -56,7 +56,7 @@ Since version [0.5-M1](Release-Notes-0.5-M1).
   - Journal.IO 1.3
   - leveldbjni 1.6
 
-### Contributors
+## Contributors
 
 - [2beaucoup](https://github.com/2beaucoup) (documentation fixes)
 - [Dmitry Kulikov](https://github.com/kulikov) (build enhancements, fix compiler warnings, code cleanup)
