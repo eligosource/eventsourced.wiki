@@ -38,10 +38,16 @@ Eventsourced 0.5-SNAPSHOT for Akka 2.1.2 and Scala 2.10.1
     
     libraryDependencies += "org.eligosource" %% "eventsourced-core" % "0.5-SNAPSHOT"
     
-    // journal implementations to choose from:
+    // distributed journal implementations to choose from:
     
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-dynamodb" % "0.5-SNAPSHOT"
+
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-hbase" % "0.5-SNAPSHOT"
 
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-casbah" % "0.5-SNAPSHOT"
+
+    // local journal implementations to choose from:
+    
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5-SNAPSHOT"
     
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-leveldb" % "0.5-SNAPSHOT"
