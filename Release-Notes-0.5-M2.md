@@ -25,7 +25,7 @@ Since version [0.5-M1](Release-Notes-0.5-M1).
 - New journals (fully functional but not sufficiently tested yet for production use)
   - [DynamoDB journal](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-dynamodb/readme.md#dynamodb-journal)
   - [HBase journal](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-hbase/readme.md#hbase-journal)
-  - [MongoDB journal](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-mongodb/readme.md#mongodb-journal)
+  - [MongoDB journal](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-mongodb-casbah/readme.md#mongodb-casbah-journal) (using Casbah)
 - Journal implementation support further extended
   - [AsynchronousWriteReplaySupport](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-common/src/main/scala/org/eligosource/eventsourced/journal/common/AsynchronousWriteReplaySupport.scala#L28). Support trait for journals that make concurrent, asynchronous writes to the storage backend. Usually implemented by journals that communicate with a distributed datastore.
   - [SynchronousWriteReplaySupport](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-common/src/main/scala/org/eligosource/eventsourced/journal/common/SynchronousWriteReplaySupport.scala#L22). Support trait for journals that make sequential, synchronous writes to the storage backend. Mainly used with local storage backends that do not provide an asynchronous API.
