@@ -20,5 +20,6 @@
 ## Contributors
 
 - [Odd Möller](https://github.com/odd) (migration to Akka 2.1-RC1 and Scala 2.10.0-RC1)
+- [Volker Stampa](https://github.com/volkerstampa) (add sbt-idea plugin)
 
 Many thanks to all contributors!
