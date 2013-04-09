@@ -1,12 +1,12 @@
 ## Snapshots
 
-[Snapshot support](https://github.com/eligosource/eventsourced/issues/8) is currently developed on branch [wip-8-snapshots](https://github.com/eligosource/eventsourced/commits/wip-8-snapshots). The following gives an overview of proposed snapshot API. The snapshot API allows applications to store snapshots of `Eventsourced` processor state. Snapshots represent processor state at a certain point in time. 
+[Snapshot support](https://github.com/eligosource/eventsourced/issues/8) is currently developed on branch [wip-8-snapshots](https://github.com/eligosource/eventsourced/commits/wip-8-snapshots). The following gives an overview of proposed snapshot API. The snapshot API allows applications to store state snapshots of `Eventsourced` processors. State snapshots represent processor state at a certain point in time. 
 
-Recovering current processor state can be done either by replaying the full event message history or by initializing processor state with a snapshot and replaying only the remaining event messages that are not covered by the snapshot. Processor state recovery using snapshots can dramatically reduce recovery times.
+Recovering current processor state can be done either by replaying the full event message history or by initializing processor state with a snapshot and replaying only the remaining event messages that are newer than the snapshot. Processor state recovery using snapshots can dramatically reduce recovery times.
 
 ### Snapshot creation
 
-Applications can request the storage of a processor state snapshot by sending a processor the `Snapshot` message.
+Applications can request snapshot storage by sending a processor the `Snapshot` message.
 
     import org.eligosource.eventsourced.core._
     // ...
@@ -15,14 +15,14 @@ Applications can request the storage of a processor state snapshot by sending a 
 
     processor ! Snapshot
 
-This will create and save a snapshot of `processor`'s state. The sender can also be notified about the successful storage of the snapshot.
+This will create and store a state snapshot for `processor`. The sender can also be notified when the snapshot has been successfully stored.
 
     processor ? Snapshot onComplete {
       case Success(SnapshotSaved(pid, snr)) => ...
       case Failure(e)                       => ...
     }
 
-Alternatively, applications may also use the `EventsourcingExtension` to request the storage of a snapshot.
+Alternatively, applications may also use the `EventsourcingExtension` to request snapshot creation and storage.
 
     val extension: EventsourcingExtension = ...
 
@@ -31,9 +31,9 @@ Alternatively, applications may also use the `EventsourcingExtension` to request
       case Failure(_) => ...
     }
 
-This will create state snapshots of processors with ids `1` and `2`. The returned future successfully completes when the snapshots of both processors have been successfully stored.
+This will create state snapshots of processors with ids `1` and `2`. The returned `Future` successfully completes when the snapshots of both processors have been successfully stored.
 
-To support snapshotting, a processor must handle `SnapshotRequest` messages by calling the `process` method with the current state as argument:
+To support snapshotting, a processor must handle `SnapshotRequest` messages by calling the `process` method with its current `state` as argument:
 
     class Processor extends Actor {
       var state = ...
@@ -44,11 +44,11 @@ To support snapshotting, a processor must handle `SnapshotRequest` messages by c
       }
     }
 
-Calling `process` will asynchronously store the `state` argument together with metadata such as `Eventsourced` processor `id` and the sequence number covered by that snapshot.
+Calling `process` will asynchronously store the `state` argument together with metadata such as the processor `id` and the latest sequence number covered by that snapshot.
 
 ### Snapshot based recovery
 
-The `EventsourcingExtension` API has been extended for snapshot based recovery (TODO: API links). Snapshot based recovery of processors with ids `1` and `2` can be done as follows.
+Snapshot based recovery of processors with ids `1` and `2` can be done as follows.
 
     val extension: EventsourcingExtension = ...
 
@@ -80,7 +80,7 @@ or
 
 does again a recovery with the full event message history. 
 
-During recovery a processor is offered a state snapshot with the `SnapshotOffer` message before receiving the remaining replayed event messages. A processor handles this message to initialize its internal state.
+During recovery a processor is offered a state snapshot with a `SnapshotOffer` message before receiving the remaining event messages (if there are any). A processor handles a `SnapshotOffer` message to initialize its internal state.
 
     class Processor extends Actor {
       var state = ...
@@ -93,11 +93,11 @@ During recovery a processor is offered a state snapshot with the `SnapshotOffer`
 
 ### Example application
 
-There's also running [SnapshotExample](https://github.com/eligosource/eventsourced/blob/wip-8-snapshots/es-examples/src/main/scala/org/eligosource/eventsourced/example/SnapshotExample.scala) that will be extended as new features are added. It uses the in-memory journal which is currently the only journal that supports snapshotting. Once there is agreement on this proposal, other journals will soon be extended to support snapshot storage as well.
+There's also running [SnapshotExample](https://github.com/eligosource/eventsourced/blob/wip-8-snapshots/es-examples/src/main/scala/org/eligosource/eventsourced/example/SnapshotExample.scala) on branch wip-8-snapshots that will be extended as new features are added. It uses the in-memory journal which is currently the only journal that supports snapshotting. Once there is agreement on this proposal, other journals will soon be extended to support snapshot storage as well.
 
 ### Backwards compatibility
 
-All API changes are backwards compatible. The `EventsourcingExtension` methods
+All API changes are backwards compatible. Furthermore, the `EventsourcingExtension` methods
 
     def recover(f: (Int) => Option[Long], waitAtMost: FiniteDuration): Unit
     def replay(f: (Int) => Option[Long])(implicit timeout: Timeout): Future[Any]
@@ -107,4 +107,4 @@ have been depreceated and are now superseded by
     def recover(params: Seq[ReplayParams], waitAtMost: FiniteDuration): Unit
     def replay(params: Seq[ReplayParams])(implicit timeout: Timeout): Future[Any]
 
-
+API docs will be published as soon as branch wip-8-snapshots is merged to master.
