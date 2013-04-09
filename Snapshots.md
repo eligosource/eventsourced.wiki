@@ -1,10 +1,8 @@
-## Snapshots
-
 [Snapshot support](https://github.com/eligosource/eventsourced/issues/8) is currently developed on branch [wip-8-snapshots](https://github.com/eligosource/eventsourced/commits/wip-8-snapshots). The following gives an overview of proposed snapshot API. The snapshot API allows applications to store state snapshots of `Eventsourced` processors. State snapshots represent processor state at a certain point in time. 
 
 Recovering current processor state can be done either by replaying the full event message history or by initializing processor state with a snapshot and replaying only the remaining event messages that are newer than the snapshot. Processor state recovery using snapshots can dramatically reduce recovery times.
 
-### Snapshot creation
+## Snapshot creation
 
 Applications can request snapshot storage by sending a processor the `Snapshot` message.
 
@@ -46,7 +44,7 @@ To support snapshotting, a processor must handle `SnapshotRequest` messages by c
 
 Calling `process` will asynchronously store the `state` argument together with metadata such as the processor `id` and the latest sequence number covered by that snapshot.
 
-### Snapshot based recovery
+## Snapshot based recovery
 
 Snapshot based recovery of processors with ids `1` and `2` can be done as follows.
 
@@ -91,11 +89,11 @@ During recovery a processor is offered a state snapshot with a `SnapshotOffer` m
       }
     }
 
-### Example application
+## Example application
 
 There's also running [SnapshotExample](https://github.com/eligosource/eventsourced/blob/wip-8-snapshots/es-examples/src/main/scala/org/eligosource/eventsourced/example/SnapshotExample.scala) on branch wip-8-snapshots that will be extended as new features are added. It uses the in-memory journal which is currently the only journal that supports snapshotting. Once there is agreement on this proposal, other journals will soon be extended to support snapshot storage as well.
 
-### Backwards compatibility
+## Backwards compatibility
 
 All API changes are backwards compatible. Furthermore, the `EventsourcingExtension` methods
 
