@@ -40,10 +40,71 @@ To support snapshotting, a processor must handle `SnapshotRequest` messages by c
 
       def receive = {
         case sr: SnapshotRequest => sr.process(state)
+        ...
       }
     }
 
 Calling `process` will asynchronously store the `state` argument together with metadata such as `Eventsourced` processor `id` and the sequence number covered by that snapshot.
 
 ### Snapshot based recovery
+
+The `EventsourcingExtension` API has been extended for snapshot based recovery (TODO: API links). Snapshot based recovery of processors with ids `1` and `2` can be done as follows.
+
+    val extension: EventsourcingExtension = ...
+
+    extension.recover(Seq(1, 2).map(ReplayParams(_, withSnapshot = true)))
+
+On the other hand
+
+    extension.recover(Seq(1, 2).map(ReplayParams(_, withSnapshot = false)))
+
+or 
+
+    extension.recover(Seq(1, 2).map(ReplayParams(_)))
+
+does a recovery with the full event message history. 
+
+Snapshot based recovery for all registered processors can be done with 
+
+    import extension._
+
+    extension.recover(replayParams.allWithSnapshot)
+
+but
+
+    extension.recover(replayParams.allFromScratch)
+
+or 
+    
+    extension.recover()
+
+does again a recovery with the full event message history. 
+
+During recovery a processor is offered a state snapshot with the `SnapshotOffer` message before receiving the remaining replayed event messages. A processor handles this message to initialize its internal state.
+
+    class Processor extends Actor {
+      var state = ...
+
+      def receive = {
+        case so: SnapshotOffer => state = so.snapshot.state
+        ...
+      }
+    }
+
+### Example application
+
+There's also running [SnapshotExample](https://github.com/eligosource/eventsourced/blob/wip-8-snapshots/es-examples/src/main/scala/org/eligosource/eventsourced/example/SnapshotExample.scala) that will be extended as new features are added. It uses the in-memory journal which is currently the only journal that supports snapshotting. Once there is agreement on this proposal, other journals will soon be extended to support snapshot storage as well.
+
+### Backwards compatibility
+
+All API changes are backwards compatible. The `EventsourcingExtension` methods
+
+    def recover(f: (Int) => Option[Long], waitAtMost: FiniteDuration): Unit
+    def replay(f: (Int) => Option[Long])(implicit timeout: Timeout): Future[Any]
+
+have been depreceated and are now superseded by 
+
+    def recover(params: Seq[ReplayParams], waitAtMost: FiniteDuration): Unit
+    def replay(params: Seq[ReplayParams])(implicit timeout: Timeout): Future[Any]
+
 
