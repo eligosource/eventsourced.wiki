@@ -89,6 +89,22 @@ During recovery a processor is offered a state snapshot with a `SnapshotOffer` m
       }
     }
 
+## Snapshot selection
+
+There can be n snapshots stored per processor. Which one to use for recovery can be specified via the `ReplayParams.p` predicate which is of type `SnapshotMetadata => Boolean` where `SnapshotMetadata` is defined as
+
+    trait SnapshotMetadata {
+      def processorId: Int
+      def sequenceNr: Long
+      def timestamp: Long
+    }
+
+During recovery `ReplayParams.p` is called with metadata of all stored snapshots and the latest (youngest) snapshot of those matching the predicate will be used for recovery. For example
+
+    extension.recover(replayParams.allWithSnapshot(_.sequenceNr < 724L))
+
+will only use snapshots with a `sequenceNr` less than `724`. If not specified, the predicate defaults to `_ => true` i.e. the latest of all snapshots will be used.
+
 ## Example application
 
 There's also running [SnapshotExample](https://github.com/eligosource/eventsourced/blob/wip-8-snapshots/es-examples/src/main/scala/org/eligosource/eventsourced/example/SnapshotExample.scala) on branch wip-8-snapshots that will be extended as new features are added. It uses the in-memory journal which is currently the only journal that supports snapshotting. Once there is agreement on this proposal, other journals will soon be extended to support snapshot storage as well.
