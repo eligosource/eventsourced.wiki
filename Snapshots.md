@@ -91,7 +91,7 @@ During recovery a processor is offered a state snapshot with a `SnapshotOffer` m
 
 ## Snapshot selection
 
-There can be n snapshots stored per processor. Which one to use for recovery can be specified via the `ReplayParams.p` predicate which is of type `SnapshotMetadata => Boolean` where `SnapshotMetadata` is defined as
+Per processor, n snapshots can be stored. Which one to use for recovery can be specified via the `ReplayParams.p` predicate which is of type `SnapshotMetadata => Boolean` where `SnapshotMetadata` is defined as
 
     trait SnapshotMetadata {
       def processorId: Int
@@ -101,9 +101,13 @@ There can be n snapshots stored per processor. Which one to use for recovery can
 
 During recovery `ReplayParams.p` is called with metadata of all stored snapshots and the latest (youngest) snapshot of those matching the predicate will be used for recovery. For example
 
+    extension.recover(Seq(ReplayParams(1, _.sequenceNr < 724L)))
+
+will only consider snapshots with a `sequenceNr` less than `724` for a processor with id `1`. Applying the same criteria to all processors can be done with
+
     extension.recover(replayParams.allWithSnapshot(_.sequenceNr < 724L))
 
-will only use snapshots with a `sequenceNr` less than `724`. If not specified, the predicate defaults to `_ => true` i.e. the latest of all snapshots will be used.
+If not specified, the predicate defaults to `_ => true` i.e. the latest of all snapshots will be used.
 
 ## Example application
 
