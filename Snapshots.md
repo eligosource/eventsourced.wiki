@@ -109,6 +109,14 @@ will only consider snapshots with a `sequenceNr` less than `724` for a processor
 
 If not specified, the filter predicate defaults to `_ => true` i.e. the latest of all snapshots will be used.
 
+## Upper replay limit
+
+A recovery with or without snapshots can have an upper limit (in terms of sequence number) for restoring states in the past. Eventsourced will compose an upper limit (`ReplayParams.toSequenceNr`) for a snapshotted replay with a user-defined `ReplayParams.snapshotFilter` to select an appropriate snapshot. For example
+
+    extension.recover(Seq(ReplayParams(1, snapshotFilter = _.sequenceNr > 724, toSequenceNr = 712)))
+
+will not select a snapshot for recovery because none of the selected snapshots (with a sequence number > `724`) match the upper sequence number limit of `712`.
+
 ## Example application
 
 There's also running [SnapshotExample](https://github.com/eligosource/eventsourced/blob/wip-8-snapshots/es-examples/src/main/scala/org/eligosource/eventsourced/example/SnapshotExample.scala) on branch wip-8-snapshots that will be extended as new features are added. It uses the in-memory journal which is currently the only journal that supports snapshotting. Once there is agreement on this proposal, other journals will soon be extended to support snapshot storage as well.
