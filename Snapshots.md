@@ -50,11 +50,11 @@ Snapshot based recovery of processors with ids `1` and `2` can be done as follow
 
     val extension: EventsourcingExtension = ...
 
-    extension.recover(Seq(1, 2).map(ReplayParams(_, withSnapshot = true)))
+    extension.recover(Seq(1, 2).map(ReplayParams(_, snapshot = true)))
 
 On the other hand
 
-    extension.recover(Seq(1, 2).map(ReplayParams(_, withSnapshot = false)))
+    extension.recover(Seq(1, 2).map(ReplayParams(_, snapshot = false)))
 
 or 
 
@@ -91,7 +91,7 @@ During recovery a processor is offered a state snapshot with a `SnapshotOffer` m
 
 ## Snapshot selection
 
-Per processor, n snapshots can be stored. Which one to use for recovery can be specified via the `ReplayParams.p` predicate which is of type `SnapshotMetadata => Boolean` where `SnapshotMetadata` is defined as
+Per processor, n snapshots can be stored. Which one to use for recovery can be specified via the `ReplayParams.snapshotFilter` predicate which is of type `SnapshotMetadata => Boolean` where `SnapshotMetadata` is defined as
 
     trait SnapshotMetadata {
       def processorId: Int
@@ -99,7 +99,7 @@ Per processor, n snapshots can be stored. Which one to use for recovery can be s
       def timestamp: Long
     }
 
-During recovery `ReplayParams.p` is called with metadata of all stored snapshots and the latest (youngest) snapshot of those matching the predicate will be used for recovery. For example
+During recovery `ReplayParams.snapshotFilter` is called with metadata of all stored snapshots and the latest (youngest) snapshot of those matching the predicate will be used for recovery. For example
 
     extension.recover(Seq(ReplayParams(1, _.sequenceNr < 724L)))
 
@@ -107,7 +107,7 @@ will only consider snapshots with a `sequenceNr` less than `724` for a processor
 
     extension.recover(replayParams.allWithSnapshot(_.sequenceNr < 724L))
 
-If not specified, the predicate defaults to `_ => true` i.e. the latest of all snapshots will be used.
+If not specified, the filter predicate defaults to `_ => true` i.e. the latest of all snapshots will be used.
 
 ## Example application
 
