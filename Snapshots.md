@@ -4,18 +4,18 @@ Recovering current processor state can be done either by replaying the full even
 
 ## Snapshot creation
 
-Applications can request snapshot storage by sending a processor the `Snapshot` message.
+Applications can request snapshot storage by sending a processor the `SnapshotRequest` message.
 
     import org.eligosource.eventsourced.core._
     // ...
 
     val processor: ActorRef = ...
 
-    processor ! Snapshot
+    processor ! SnapshotRequest
 
 This will create and store a state snapshot for `processor`. The sender can also be notified when the snapshot has been successfully stored.
 
-    processor ? Snapshot onComplete {
+    processor ? SnapshotRequest onComplete {
       case Success(SnapshotSaved(pid, snr)) => ...
       case Failure(e)                       => ...
     }
