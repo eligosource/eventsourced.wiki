@@ -5,29 +5,29 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 <a name="release"/>
 ### Released versions
 
-[Eventsourced 0.5-M2](Release-Notes-0.5-M2) for Akka 2.1.2 and Scala 2.10.1
+[Eventsourced 0.5.0](Release-Notes-0.5.0) for Akka 2.1.2 and Scala 2.10.1
 
     scalaVersion := "2.10.1"
 
     resolvers += "Eligosource Releases" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-releases"
 
-    libraryDependencies += "org.eligosource" %% "eventsourced-core" % "0.5-M2"
+    libraryDependencies += "org.eligosource" %% "eventsourced-core" % "0.5.0"
     
     // distributed journal implementations to choose from:
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-dynamodb" % "0.5-M2"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-dynamodb" % "0.5.0"
 
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-hbase" % "0.5-M2"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-hbase" % "0.5.0"
 
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-casbah" % "0.5-M2"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-casbah" % "0.5.0"
 
     // local journal implementations to choose from:
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5-M2"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5.0"
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-leveldb" % "0.5-M2"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-leveldb" % "0.5.0"
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-inmem" % "0.5-M2"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-inmem" % "0.5.0"
     
     // ...
 
@@ -44,29 +44,29 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 <a name="snapshot"/>
 ### Development versions
 
-Eventsourced 0.5-SNAPSHOT for Akka 2.1.2 and Scala 2.10.1
+Eventsourced 0.6-SNAPSHOT for Akka 2.1.2 and Scala 2.10.1
 
     scalaVersion := "2.10.1"
     
     resolvers += "Eligosource Snapshots" at "http://repo.eligotech.com/nexus/content/repositories/eligosource-snapshots"
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-core" % "0.5-SNAPSHOT"
+    libraryDependencies += "org.eligosource" %% "eventsourced-core" % "0.6-SNAPSHOT"
     
     // distributed journal implementations to choose from:
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-dynamodb" % "0.5-SNAPSHOT"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-dynamodb" % "0.6-SNAPSHOT"
 
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-hbase" % "0.5-SNAPSHOT"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-hbase" % "0.6-SNAPSHOT"
 
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-casbah" % "0.5-SNAPSHOT"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-casbah" % "0.6-SNAPSHOT"
 
     // local journal implementations to choose from:
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5-SNAPSHOT"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.6-SNAPSHOT"
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-leveldb" % "0.5-SNAPSHOT"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-leveldb" % "0.6-SNAPSHOT"
     
-    libraryDependencies += "org.eligosource" %% "eventsourced-journal-inmem" % "0.5-SNAPSHOT"
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-inmem" % "0.6-SNAPSHOT"
     
     // ...
 
