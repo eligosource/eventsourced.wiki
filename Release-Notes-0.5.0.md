@@ -4,8 +4,7 @@
 
 - [Installation](Installation)
 - [User guide](https://github.com/eligosource/eventsourced/tree/0.5.0#readme)
-  - [Contents](https://github.com/eligosource/eventsourced/tree/0.5.0#contents)
-  - [Overview](https://github.com/eligosource/eventsourced/tree/0.5.0#overview) (completely re-written)
+  - [Overview](https://github.com/eligosource/eventsourced/tree/0.5.0#overview)
   - [First steps](https://github.com/eligosource/eventsourced/tree/0.5.0#first-steps)
   - [Examples](https://github.com/eligosource/eventsourced/tree/0.5.0#further-examples)
 - [API docs](http://eligosource.github.com/eventsourced/api/0.5.0/#org.eligosource.eventsourced.core.package)
