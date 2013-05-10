@@ -90,10 +90,9 @@ Bug fixes:
 Journals:
 
 - Journal config APIs
-  - [LeveldbJournalProps](http://eligosource.github.com/eventsourced/api/0.5/index.html#org.eligosource.eventsourced.journal.LeveldbJournalProps)
-  - [JournalioJournalProps](http://eligosource.github.com/eventsourced/api/0.5/index.html#org.eligosource.eventsourced.journal.JournalioJournalProps)
-- Journal [provider API](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.core.Journal)
-- [Throttled replay](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.LeveldbJournalProps) (LeveldbJournal only)
+  - [LeveldbJournalProps](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps)
+  - [JournalioJournalProps](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.journalio.JournalioJournalProps)
+- Throttled replay (LevelDB journal only)
 - LeveldbJournal now running on Windows too ([#23](https://github.com/eligosource/eventsourced/issues/23))
 
 Processors and channels:
