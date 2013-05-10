@@ -21,16 +21,17 @@
 
 Snapshots:
 
-- [Snapshotting](https://github.com/eligosource/eventsourced/tree/0.5.0#snapshots) is currently supported by the following journals (others to follow in upcoming releases):
-  - [HBase journal](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.hbase.HBaseJournalProps): saves snapshots to a configurable Hadoop [`FileSystem`](http://hadoop.apache.org/docs/r1.1.2/api/org/apache/hadoop/fs/FileSystem.html).
-  - [LevelDB journal](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps): saves snapshots to the local filesystem.
-  - [Journal.IO journal](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.journalio.JournalioJournalProps): saves snapshots to the local filesystem.
-  - [In-memory journal](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.inmem.InmemJournalProps): keeps snapshots in-memory only.
+- [Snapshotting](https://github.com/eligosource/eventsourced/tree/0.5.0#snapshots) is currently supported by the following journals (others to follow in upcoming releases)
+  - [HBase journal](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.hbase.HBaseJournalProps): saves snapshots to a configurable Hadoop [`FileSystem`](http://hadoop.apache.org/docs/r1.1.2/api/org/apache/hadoop/fs/FileSystem.html)
+  - [LevelDB journal](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps): saves snapshots to the local filesystem
+  - [Journal.IO journal](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.journalio.JournalioJournalProps): saves snapshots to the local filesystem
+  - [In-memory journal](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.inmem.InmemJournalProps): keeps snapshots in-memory only
 - Redesigned [recovery API](https://github.com/eligosource/eventsourced/tree/0.5.0#replay-parameters) to include snapshot-based recovery.
 
 Journals:
 
-- New [MongoDB journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-mongodb-reactive/readme.md#mongodb-reactive-journal) using the [ReactiveMongo](http://reactivemongo.org/) driver.
+- New [MongoDB journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-mongodb-reactive/readme.md#mongodb-reactive-journal) using the [ReactiveMongo](http://reactivemongo.org/) driver
+- Throttled replay discontinued for LevelDB journal ([#87](https://github.com/eligosource/eventsourced/issues/87))
 
 Channels:
 
@@ -38,12 +39,46 @@ Channels:
 
 Bug fixes:
 
-- Erroneous sequence number recovery with Journal.IO ([#95](https://github.com/eligosource/eventsourced/issues/95))
+- Erroneous sequence number recovery with Journal.IO journal ([#95](https://github.com/eligosource/eventsourced/issues/95))
 - Erroneous sequence number recovery with HBase journal ([#74](https://github.com/eligosource/eventsourced/issues/74))
 
 ### Since 0.5-M1
 
-TODO
+Journals:
+
+- New journals (fully functional but not sufficiently tested yet for production use)
+  - [DynamoDB journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-dynamodb/readme.md#dynamodb-journal)
+  - [HBase journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-hbase/readme.md#hbase-journal)
+  - [MongoDB journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-mongodb-casbah/readme.md#mongodb-casbah-journal) (using Casbah)
+- Journal implementation support further extended
+  - [AsynchronousWriteReplaySupport](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-common/src/main/scala/org/eligosource/eventsourced/journal/common/AsynchronousWriteReplaySupport.scala#L28). Support trait for journals that make concurrent, asynchronous writes to the storage backend. Usually implemented by journals that communicate with a distributed datastore.
+  - [SynchronousWriteReplaySupport](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-common/src/main/scala/org/eligosource/eventsourced/journal/common/SynchronousWriteReplaySupport.scala#L22). Support trait for journals that make sequential, synchronous writes to the storage backend. Mainly used with local storage backends that do not provide an asynchronous API.
+
+Channels:
+
+- New [reliable request-reply channel](https://github.com/eligosource/eventsourced/tree/0.5.0#reliable-request-reply-channel) and [usage example](http://krasserm.blogspot.com/2013/01/event-sourcing-and-external-service.html)
+- [Reliable channel](https://github.com/eligosource/eventsourced/tree/0.5.0#reliablechannel) enhancements
+  - Sender references are now persisted ([#50](https://github.com/eligosource/eventsourced/issues/50))
+  - Redelivery policy enhancements ([#39](https://github.com/eligosource/eventsourced/issues/39))
+
+Message:
+
+- `timestamp` field added and set by journal for input messages ([#54](https://github.com/eligosource/eventsourced/issues/54))
+
+Project:
+
+- Eventsourced is now a multi-module project ([#29](https://github.com/eligosource/eventsourced/issues/29))
+- Target JVM version set to 1.6 ([#38](https://github.com/eligosource/eventsourced/issues/38))
+- Upgrades
+  - Scala 2.10.1
+  - Akka 2.1.2
+  - Journal.IO 1.3
+  - leveldbjni 1.6
+
+Bug fixes:
+  - Redelivery counter of [reliable channel](https://github.com/eligosource/eventsourced/tree/0.5.0#reliablechannel) not reset on confirmation ([#45](https://github.com/eligosource/eventsourced/issues/45))
+  - Restart counter of [reliable channel](https://github.com/eligosource/eventsourced/tree/0.5.0#reliablechannel) not reset on successful delivery ([#51](https://github.com/eligosource/eventsourced/issues/51))
+  - Sequence-structured LevelDB journal recovery/replay doesn't work properly ([#48](https://github.com/eligosource/eventsourced/issues/48))
 
 ### Since [0.4.1](Release-Notes-0.4.1)
 
