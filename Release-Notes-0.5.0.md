@@ -7,7 +7,7 @@
   - [Overview](https://github.com/eligosource/eventsourced/tree/0.5.0#overview)
   - [First steps](https://github.com/eligosource/eventsourced/tree/0.5.0#first-steps)
   - [Examples](https://github.com/eligosource/eventsourced/tree/0.5.0#further-examples)
-- [API docs](http://eligosource.github.com/eventsourced/api/0.5.0/#org.eligosource.eventsourced.core.package)
+- [API docs](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.core.package)
 - [Reference application](https://github.com/eligosource/eventsourced-example/tree/0.5.0)
 
 ## Mailing lists
