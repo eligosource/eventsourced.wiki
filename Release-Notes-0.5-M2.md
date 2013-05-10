@@ -60,7 +60,7 @@ Since version [0.5-M1](Release-Notes-0.5-M1).
 
 - [2beaucoup](https://github.com/2beaucoup) (documentation fixes)
 - [Dmitry Kulikov](https://github.com/kulikov) (build enhancements, fix compiler warnings, code cleanup)
-- [Duncan DeVore](https://github.com/ddevore) ([MongoDB journal](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-mongodb/readme.md#mongodb-journal))
+- [Duncan DeVore](https://github.com/ddevore) ([MongoDB journal](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-mongodb-casbah/readme.md#mongodb-casbah-journal))
 - [Scott Clasen](https://github.com/sclasen) ([DynamoDB journal](https://github.com/eligosource/eventsourced/blob/0.5-M2/es-journal/es-journal-dynamodb/readme.md#dynamodb-journal))
 - [Stig Brautaset](https://github.com/stig) (documentation fixes)
 
