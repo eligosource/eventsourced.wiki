@@ -10,6 +10,11 @@
 - [API docs](http://eligosource.github.com/eventsourced/api/0.5.0/#org.eligosource.eventsourced.core.package)
 - [Reference application](https://github.com/eligosource/eventsourced-example/tree/0.5.0)
 
+## Mailing lists
+
+- [eventsourced](http://groups.google.com/group/eventsourced)
+- [eventsourced-dev](http://groups.google.com/group/eventsourced-dev)
+
 ## Repositories
 
 - [Releases repository](http://repo.eligotech.com/nexus/content/repositories/eligosource-releases/)
@@ -122,6 +127,13 @@ Project:
 
 ## Contributors
 
-**TODO**
+- [2beaucoup](https://github.com/2beaucoup) (documentation fixes)
+- [Alex Henning Johannessen](https://github.com/ahjohannessen) (preparation work for a project site, documentation fixes)
+- [Dmitry Kulikov](https://github.com/kulikov) (build enhancements, fix compiler warnings, code cleanup)
+- [Duncan DeVore](https://github.com/ddevore) ([MongoDB Casbah journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-mongodb-casbah/readme.md#mongodb-casbah-journal), [MongoDB Reactive journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-mongodb-reactive/readme.md#mongodb-reactive-journal))
+- [Raman Gupta](https://github.com/rocketraman) (configurable dispatchers for journals, OSGi metadata)
+- [Scott Clasen](https://github.com/sclasen) ([DynamoDB journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-dynamodb/readme.md#dynamodb-journal))
+- [Stig Brautaset](https://github.com/stig) (documentation fixes)
+- [Valerian](https://github.com/etaty) (documentation fixes)
 
 Many thanks to all contributors!
