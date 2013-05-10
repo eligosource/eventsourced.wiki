@@ -51,8 +51,8 @@ Journals:
   - [HBase journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-hbase/readme.md#hbase-journal)
   - [MongoDB journal](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-mongodb-casbah/readme.md#mongodb-casbah-journal) (using Casbah)
 - Journal implementation support further extended
-  - [AsynchronousWriteReplaySupport](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-common/src/main/scala/org/eligosource/eventsourced/journal/common/AsynchronousWriteReplaySupport.scala#L28). Support trait for journals that make concurrent, asynchronous writes to the storage backend. Usually implemented by journals that communicate with a distributed datastore.
-  - [SynchronousWriteReplaySupport](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-common/src/main/scala/org/eligosource/eventsourced/journal/common/SynchronousWriteReplaySupport.scala#L22). Support trait for journals that make sequential, synchronous writes to the storage backend. Mainly used with local storage backends that do not provide an asynchronous API.
+  - [AsynchronousWriteReplaySupport](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-common/src/main/scala/org/eligosource/eventsourced/journal/common/AsynchronousWriteReplaySupport.scala#L26). Support trait for journals that make concurrent, asynchronous writes to the storage backend. Usually implemented by journals that communicate with a distributed datastore.
+  - [SynchronousWriteReplaySupport](https://github.com/eligosource/eventsourced/blob/0.5.0/es-journal/es-journal-common/src/main/scala/org/eligosource/eventsourced/journal/common/SynchronousWriteReplaySupport.scala#L25). Support trait for journals that make sequential, synchronous writes to the storage backend. Mainly used with local storage backends that do not provide an asynchronous API.
 
 Channels:
 
@@ -82,7 +82,43 @@ Bug fixes:
 
 ### Since [0.4.1](Release-Notes-0.4.1)
 
-TODO
+Journals:
+
+- Journal config APIs
+  - [LeveldbJournalProps](http://eligosource.github.com/eventsourced/api/0.5/index.html#org.eligosource.eventsourced.journal.LeveldbJournalProps)
+  - [JournalioJournalProps](http://eligosource.github.com/eventsourced/api/0.5/index.html#org.eligosource.eventsourced.journal.JournalioJournalProps)
+- Journal [provider API](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.core.Journal)
+- [Throttled replay](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.journal.LeveldbJournalProps) (LeveldbJournal only)
+- LeveldbJournal now running on Windows too ([#23](https://github.com/eligosource/eventsourced/issues/23))
+
+Processors and channels:
+
+- Channel config API extensions
+  - [ReliableChannelProps](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.core.ReliableChannelProps) (incl. more redelivery options)
+  - [DefaultChannelProps](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.core.DefaultChannelProps)
+- Automatically deregister stopped processors and channels from [EventsourcingExtension](http://eligosource.github.com/eventsourced/api/0.5/#org.eligosource.eventsourced.core.EventsourcingExtension)
+
+Message:
+
+- `senderMessageId` field removed from `Message` ([#44](https://github.com/eligosource/eventsourced/issues/44), see also [idempotency](https://github.com/eligosource/eventsourced/tree/0.5.0#idempotency))
+
+Misc:
+
+- [Custom serialization](https://github.com/eligosource/eventsourced/tree/0.5.0#serialization)
+- [Non-blocking recovery](https://github.com/eligosource/eventsourced/tree/0.5.0#non-blocking-recovery)
+
+Project:
+
+- OSGi metadata ([#34](https://github.com/eligosource/eventsourced/pull/34))
+- Upgrades
+  - Scala 2.10.0
+  - Akka 2.1.0 
+- Further examples
+  - [Eventsourced state machines](https://github.com/eligosource/eventsourced/tree/0.5.0#state-machines)
+  - [Eventsourced actor clustering](https://github.com/eligosource/eventsourced/tree/0.5.0#clustering)
+- Documentation
+  - [User guide](https://github.com/eligosource/eventsourced/tree/0.5.0#readme) enhancements
+  - [FAQ page](https://github.com/eligosource/eventsourced/wiki/FAQ) started
 
 ## Contributors
 
