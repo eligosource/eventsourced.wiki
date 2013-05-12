@@ -77,7 +77,7 @@ By default, a [LevelDB journal](http://eligosource.github.com/eventsourced/api/s
 
 #### LevelDB Java port
 
-To run the LevelDB Java port, a [LevelDB journal](http://eligosource.github.com/eventsourced/api/snapshot/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps) must be configured with `native = false`
+To run the LevelDB Java port, a [LevelDB journal](http://eligosource.github.com/eventsourced/api/snapshot/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps) must be configured with `native = false`. This option is available since eventsourced 0.6.
 
     import java.io.File
 
