@@ -73,7 +73,7 @@ Eventsourced 0.6-SNAPSHOT for Akka 2.1.2 and Scala 2.10.1
 <a name="native"/>
 ### Running LevelDB
 
-By default, a [LevelDB journal](http://eligosource.github.com/eventsourced/api/snapshot/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps) runs a [native LevelDB](http://code.google.com/p/leveldb/) instance which requires special setting in your sbt project, as described in section [Native LevelDB](#native-leveldb). If you'd rather like to avoid running native code you can also use a [LevelDB Java port](https://github.com/dain/leveldb), as described in the [next section](#leveldb-java-port).
+By default, a [LevelDB journal](http://eligosource.github.com/eventsourced/api/snapshot/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps) runs a [native LevelDB](http://code.google.com/p/leveldb/) instance which requires special setting in your sbt project, as described in section [Native LevelDB](Installation#native-leveldb). If you'd rather like to avoid running native code you can also use a [LevelDB Java port](https://github.com/dain/leveldb), as described in the [next section](Installation#leveldb-java-port).
 
 #### LevelDB Java port
 
