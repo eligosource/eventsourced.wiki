@@ -44,7 +44,7 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 <a name="snapshot"/>
 ### Development versions
 
-Eventsourced 0.6-SNAPSHOT for Akka 2.1.2 and Scala 2.10.1
+Eventsourced 0.6-SNAPSHOT for Akka 2.2-RC1 and Scala 2.10.1
 
     scalaVersion := "2.10.1"
     
