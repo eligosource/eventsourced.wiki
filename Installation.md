@@ -21,6 +21,8 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-casbah" % "0.5.0"
 
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-reactive" % "0.5.0"
+
     // local journal implementations to choose from:
     
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-journalio" % "0.5.0"
@@ -59,6 +61,8 @@ Eventsourced 0.6-SNAPSHOT for Akka 2.2-RC1 and Scala 2.10.1
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-hbase" % "0.6-SNAPSHOT"
 
     libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-casbah" % "0.6-SNAPSHOT"
+
+    libraryDependencies += "org.eligosource" %% "eventsourced-journal-mongodb-reactive" % "0.6-SNAPSHOT"
 
     // local journal implementations to choose from:
     
