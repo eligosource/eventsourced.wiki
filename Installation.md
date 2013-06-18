@@ -74,7 +74,6 @@ Eventsourced 0.6-SNAPSHOT for Akka 2.2-RC1 and Scala 2.10.1
     
     // ...
 
-<a name="native"/>
 ### Running LevelDB
 
 By default, a [LevelDB journal](http://eligosource.github.com/eventsourced/api/snapshot/#org.eligosource.eventsourced.journal.leveldb.LeveldbJournalProps) runs a [native LevelDB](http://code.google.com/p/leveldb/) instance which requires special setting in your sbt project, as described in section [Native LevelDB](Installation#native-leveldb). If you'd rather like to avoid running native code you can also use a [LevelDB Java port](https://github.com/dain/leveldb), as described in the [next section](Installation#leveldb-java-port).
@@ -91,6 +90,7 @@ To run the LevelDB Java port, a [LevelDB journal](http://eligosource.github.com/
     val journalDir: File = ...
     val journal = Journal(LeveldbJournalProps(journalDir, native = false))
 
+<a name="native"/>
 #### Native LevelDB
 
 Running native libraries from within an sbt project may have some issues as described in [sbt issue #358](https://github.com/sbt/sbt/issues/358). To get a native LevelDB running in your sbt project, a few additional steps are required. The following example adds two new custom tasks, `run-nobootcp` and `test:run-nobootcp` to your project's Build.scala file. They are equivalent to sbt's default `run-main` and `test:run-main` tasks but do not add the Scala library to the boot classpath. 
