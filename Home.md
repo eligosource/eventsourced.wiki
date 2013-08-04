@@ -9,7 +9,7 @@
 
 ### Stable Releases
 
-- [Eventsourced 0.5.0](wiki/Release-Notes-0.5.0) for Akka 2.1.2 and Scala 2.10.1
+- [Eventsourced 0.5.1](wiki/Release-Notes-0.5.1) for Akka 2.1.2 and Scala 2.10.1
 - [Eventsourced 0.4.1](wiki/Release-Notes-0.4.1) for Akka 2.0.3 and Scala 2.9.2
 
 ### Milestone Releases
