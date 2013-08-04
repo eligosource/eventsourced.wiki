@@ -5,7 +5,7 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
 <a name="release"/>
 ### Released versions
 
-[Eventsourced 0.5.1](Release-Notes-0.5.0) for Akka 2.1.2 and Scala 2.10.1
+[Eventsourced 0.5.1](Release-Notes-0.5.1) for Akka 2.1.2 and Scala 2.10.1
 
     scalaVersion := "2.10.1"
 
