@@ -126,7 +126,7 @@ To get LevelDB running within your tests, you'll need to start your testing fram
 
 To add eligosourced in maven as dependency add the following in pom.xml:-
 
-<dependency>
+`<dependency>
 <groupId>org.eligosource</groupId>
 <artifactId>eventsourced-core_2.10</artifactId>
 <version>0.6.0</version>
@@ -166,4 +166,4 @@ To add eligosourced in maven as dependency add the following in pom.xml:-
 <groupId>com.typesafe.akka</groupId>
 <artifactId>akka-cluster_2.10</artifactId>
 <version>2.2.0</version>
-</dependency>
+</dependency>`
