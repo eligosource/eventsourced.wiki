@@ -124,7 +124,7 @@ Use these new tasks to run main classes that use the library's LevelDB-based jou
 
 To get LevelDB running within your tests, you'll need to start your testing framework without the Scala library on the boot classpath. This project's [Build.scala](https://github.com/eligosource/eventsourced/blob/master/project/Build.scala) file demonstrates how this can be done for [ScalaTest](http://www.scalatest.org/), [another example](https://github.com/reportgrid/leveldbjni-specs/blob/master/project/Build.scala) demonstrates how this can be done for [Specs2](http://etorreborre.github.com/specs2/).
 
-To add eligosourced in maven as dependency add the following in your pom:-
+To add eligosourced in your project in maven use `http://repo.eligotech.com/nexus/content/repositories/eligosource-releases/ ` as a repository and add the following as dependency  in your pom:-
 
     <dependency>
 		<groupId>org.eligosource</groupId>
@@ -162,4 +162,3 @@ To add eligosourced in maven as dependency add the following in your pom:-
 		<artifactId>scala-library</artifactId>
 		<version>2.10.2</version>
 	</dependency>
-
