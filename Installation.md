@@ -33,6 +33,35 @@ The following steps require [sbt](http://www.scala-sbt.org/) 0.12.1 or higher.
     
     // ...
 
+To add eventsourced to your maven project, use `http://repo.eligotech.com/nexus/content/repositories/eligosource-releases/` as a repository and add the following as dependencies to your `pom.xml`:
+
+    <dependency>
+		<groupId>org.eligosource</groupId>
+		<artifactId>eventsourced-core_2.10</artifactId>
+		<version>0.6.0</version>
+	</dependency>
+	<dependency>
+		<groupId>org.eligosource</groupId>
+		<artifactId>eventsourced-journal-inmem_2.10</artifactId>
+		<version>0.6.0</version>
+	</dependency>
+	<dependency>
+		<groupId>org.eligosource</groupId>
+		<artifactId>eventsourced-journal-leveldb_2.10</artifactId>
+		<version>0.6.0</version>
+	</dependency>
+	<dependency>
+		<groupId>org.eligosource</groupId>
+		<artifactId>eventsourced-journal-journalio_2.10</artifactId>
+		<version>0.6.0</version>
+	</dependency>
+        <!-- further journal dependencies here ... --> 
+	<dependency>
+		<groupId>org.scala-lang</groupId>
+		<artifactId>scala-library</artifactId>
+		<version>2.10.2</version>
+	</dependency>
+
 <a name="snapshot"/>
 ### Development versions
 
@@ -123,42 +152,3 @@ Use these new tasks to run main classes that use the library's LevelDB-based jou
     sbt 'run-nobootcp org.example.MyClass'
 
 To get LevelDB running within your tests, you'll need to start your testing framework without the Scala library on the boot classpath. This project's [Build.scala](https://github.com/eligosource/eventsourced/blob/master/project/Build.scala) file demonstrates how this can be done for [ScalaTest](http://www.scalatest.org/), [another example](https://github.com/reportgrid/leveldbjni-specs/blob/master/project/Build.scala) demonstrates how this can be done for [Specs2](http://etorreborre.github.com/specs2/).
-
-To add eligosourced in your project in maven use `http://repo.eligotech.com/nexus/content/repositories/eligosource-releases/ ` as a repository and add the following as dependency  in your pom:-
-
-    <dependency>
-		<groupId>org.eligosource</groupId>
-		<artifactId>eventsourced-core_2.10</artifactId>
-		<version>0.6.0</version>
-	</dependency>
-	<dependency>
-		<groupId>org.eligosource</groupId>
-		<artifactId>eventsourced-core-test_2.10</artifactId>
-		<version>0.6.0</version>
-	</dependency>
-	<dependency>
-		<groupId>org.eligosource</groupId>
-		<artifactId>eventsourced-journal-inmem_2.10</artifactId>
-		<version>0.6.0</version>
-	</dependency>
-	<dependency>
-		<groupId>org.eligosource</groupId>
-		<artifactId>eventsourced-journal-leveldb_2.10</artifactId>
-		<version>0.6.0</version>
-	</dependency>
-	<dependency>
-		<groupId>org.eligosource</groupId>
-		<artifactId>eventsourced-journal-journalio_2.10</artifactId>
-		<version>0.6.0</version>
-	</dependency>
-	<dependency>
-		<groupId>org.scalatest</groupId>
-		<artifactId>scalatest_2.10</artifactId>
-		<version>1.9.1</version>
-		<scope>test</scope>
-	</dependency>
-	<dependency>
-		<groupId>org.scala-lang</groupId>
-		<artifactId>scala-library</artifactId>
-		<version>2.10.2</version>
-	</dependency>
